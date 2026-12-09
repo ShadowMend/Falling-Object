@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 80db870689215f3479aab0bb514f9019
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - coinPrefab: {fileID: 4210198550309595146, guid: 86db3bb401bf68f42a041a6afd754863, type: 3}
+  - bombPrefab: {fileID: 8934317279447044939, guid: f913a10cff3ab444da3142c4094bfbcf, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
