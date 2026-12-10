@@ -1,12 +1,11 @@
-using System.Collections;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] GameObject coinPrefab, bombPrefab;
+    [SerializeField] GameObject[] prefabs;
     void Start()
     {
-        InvokeRepeating(nameof(SpawnObjects), 1f, 2f);
+        InvokeRepeating(nameof(SpawnObjects), 0.5f, 0.5f);
     }
 
     void Update()
@@ -14,23 +13,20 @@ public class Spawner : MonoBehaviour
         
     }
 
-    void SpawnCoin()
+    public void RestartSpawning()
     {
-        GameObject coin = Instantiate(coinPrefab, new Vector3(Random.Range(-10, 10), Random.Range(5, 8), 0), Quaternion.identity);
+        InvokeRepeating(nameof(SpawnObjects), 0.5f, 0.5f);
     }
 
-    void SpawnCannonball()
+    public void StopSpawning()
     {
-        GameObject bomb = Instantiate(bombPrefab, new Vector3(Random.Range(-10, 10), Random.Range(5, 8), 0), Quaternion.identity);
+        CancelInvoke();
     }
 
-    void SpawnObjects()
+    public void SpawnObjects()
     {
-        int random = Random.Range(1, 30);
-        if (random % 5 == 0)
-            SpawnCannonball();
-        else
-            SpawnCoin();
+        int random = Random.Range(0, prefabs.Length);
+        GameObject objekt = Instantiate(prefabs[random], new Vector3(Random.Range(-6f, 0.5f), 7, 1), transform.rotation);
     }
     
 }

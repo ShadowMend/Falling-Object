@@ -3,38 +3,34 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] GameObject player;
     [SerializeField] float movementSpeed;
-    float bounds = 150;
-    GameManager gm;
+    [SerializeField] GameManager gm;
 
     void Start()
     {
-        gm = GetComponent<GameManager>();
+
     }
 
     // Update is called once per frame
     void Update()
     {
         if (Keyboard.current[Key.A].isPressed)
-            player.transform.Translate(Vector3.left * movementSpeed);
+            transform.Translate(Vector3.right * movementSpeed * Time.deltaTime);
         if (Keyboard.current[Key.D].isPressed)
-            player.transform.Translate(Vector3.right * movementSpeed);
-        if (player.transform.position.x < -bounds || player.transform.position.x > bounds)
-            player.transform.position = Vector3.zero;
+            transform.Translate(Vector3.left * movementSpeed * Time.deltaTime);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Collectible"))
+        if(other.CompareTag("Bad"))
         {
-            GetComponent<GameManager>().AddOnePoint();
-            Debug.Log("asd");
+            gm.SubtractOneLife();
+            Destroy(other.gameObject);
         }
-        if(other.CompareTag("Bad Collectible"))
+        if(other.CompareTag("Good"))
         {
             gm.AddOnePoint();
-            GetComponent<GameManager>().SubtractOneLife();
+            Destroy(other.gameObject);
         }
     }
 

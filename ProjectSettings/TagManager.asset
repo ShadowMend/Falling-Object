@@ -5,9 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Floor
-  - Bounds
-  - Collectible
-  - Bad Collectible
+  - Bad
+  - Good
   layers:
   - Default
   - TransparentFX
