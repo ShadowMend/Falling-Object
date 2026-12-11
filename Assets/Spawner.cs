@@ -5,7 +5,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] GameObject[] prefabs;
     void Start()
     {
-        InvokeRepeating(nameof(SpawnObjects), 0.5f, 0.5f);
+        //InvokeRepeating(nameof(SpawnObjects), 0.5f, 0.5f);
     }
 
     void Update()

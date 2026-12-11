@@ -34,27 +34,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 0.35361508
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: -0.35349166
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.6124794
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.6122656
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -89.98
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -120
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8037c5f3475797148b889cdcc762c5ed, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -110,8 +110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0062323525, y: 0.0018814126, z: 0.007268096}
-  m_Center: {x: -0.0017946258, y: -0.0002864297, z: -0.0026301434}
+  m_Size: {x: 0.0070178118, y: 0.005127655, z: 0.007268096}
+  m_Center: {x: -0.002187354, y: 0.0013366749, z: -0.0026301437}
 --- !u!114 &385010111562600330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 409f175543818ba49b9f771af81e0976, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingObject
+  rotationSpeed: 270
 --- !u!54 &-8856667351059248262
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -150,4 +151,4 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1

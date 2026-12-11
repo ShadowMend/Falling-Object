@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] int scoredPoints, maxLives, livesRemaining;
     [SerializeField] TMP_Text pointsText, endText, livesText;
-    [SerializeField] GameObject GameStartPanel, GameOverPanel, player, audioPlayer, Player;
+    [SerializeField] GameObject GameStartPanel, GameOverPanel, MainMenuPanel, audioPlayer, Player;
     bool isPlaying;
     [SerializeField] Spawner sp;
     //[SerializeField] AudioSource audioSource;
@@ -13,13 +13,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        isPlaying = true;
-        GameStartPanel.SetActive(true);
+        MainMenuPanel.SetActive(true);
+        GameStartPanel.SetActive(false);
         GameOverPanel.SetActive(false);
-        livesRemaining = maxLives;
-        livesText.text = $"Trenutni broj zivota: {livesRemaining}/{maxLives}";
+        Player.SetActive(false);
+        isPlaying = false;
         //audioSource = GetComponent<AudioSource>();
-
     }
 
     void GameOver()
@@ -32,16 +31,26 @@ public class GameManager : MonoBehaviour
         Player.SetActive(false);
     }
 
+    public void QuitToMainMenu()
+    {
+        GameStartPanel.SetActive(false);
+        GameOverPanel.SetActive(false);
+        MainMenuPanel.SetActive(true);   
+    }
+
     public void RestartGame()
     {
+        MainMenuPanel.SetActive(false);
         isPlaying = true;
         Player.SetActive(true);
         livesRemaining = maxLives;
         GameOverPanel.SetActive(false);
         GameStartPanel.SetActive(true);
         sp.RestartSpawning();
-        player.transform.position = new Vector3(0, 0.2f, 0);
+        Player.transform.position = new Vector3(0, 0.2f, 1f);
         scoredPoints = 0;
+        livesText.text = $"Trenutni broj zivota: {livesRemaining}/{maxLives}";
+        pointsText.text = $"Trenutni broj bodova: {scoredPoints}";
     }
 
     public void AddOnePoint()
@@ -49,19 +58,15 @@ public class GameManager : MonoBehaviour
         scoredPoints++;
         RefreshText();
         //audioSource.PlayOneShot(audioClip);
-    }
-
-    public void AddTenPoints()
-    {
-        scoredPoints += 10;
-        RefreshText();
-        //audioSource.PlayOneShot(audioClip2);
+        Debug.Log($"Trenutni broj bodova: {scoredPoints}");
     }
 
     public void SubtractOneLife()
     {
         livesRemaining--;
         RefreshLivesText();
+        if (livesRemaining == 0)
+            GameOver();
         //audioSource.PlayOneShot(audioClip3);
     }
 
@@ -77,9 +82,10 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-            if (livesRemaining == 0)
+            /*if (livesRemaining == 0)
             {
                 GameOver();
             }
+            */
     }
 }

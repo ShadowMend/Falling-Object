@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float movementSpeed;
-    [SerializeField] GameManager gm;
+    public GameManager gm;
 
     void Start()
     {
